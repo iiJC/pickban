@@ -1,69 +1,95 @@
-# React + TypeScript + Vite
+# Draft - A League-inspired Pick/Ban Agreement System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A collaborative decision-making tool inspired by competitive gaming draft systems. Perfect for groups trying to reach consensus on movies, restaurants, activities, or any shared decision.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Multi-player Support** - Add unlimited players to participate in the decision
+- **Strategic Ban Phase** - Take turns eliminating options you don't want
+- **Fair Pick System** - Each player gets equal picks after banning
+- **Customizable Rules** - Configure picks per player and ban rounds
+- **Game History** - Track all bans and picks throughout the session
+- **Beautiful UI** - Built with React, TypeScript, and Tailwind CSS using shadcn/ui components
 
-## Expanding the ESLint configuration
+## Live Demo
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Visit [iijc.dev/draft](https://iijc.dev/draft) to try it out!
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
+## Tech Stack
+
+- **React 19** - Modern React with latest features
+- **TypeScript** - Type-safe development
+- **Vite** - Lightning-fast build tool
+- **Tailwind CSS** - Utility-first styling
+- **shadcn/ui** - Beautiful, accessible component library
+
+## Development
+
+### Prerequisites
+
+- Node.js 16+
+- npm or yarn
+
+### Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
       // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How to Use
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Setup Phase**
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   - Add 2+ players
+   - Add 3+ options (movies, restaurants, etc.)
+   - Configure game settings (picks per player, ban rounds)
+
+2. **Ban Phase**
+
+   - Players take turns banning options they don't want
+   - Continue for the configured number of ban rounds
+
+3. **Pick Phase**
+
+   - Players select their preferred options from what remains
+   - Each player gets their configured number of picks
+
+4. **Results**
+   - View the final selections
+   - See complete game history
+
+## Project Structure
+
 ```
+pickban/
+├── src/
+│   ├── App.tsx          # Main game logic and UI
+│   ├── main.tsx         # App entry point
+│   └── index.css        # Global styles with Tailwind
+├── components/
+│   └── ui/              # shadcn/ui components
+├── public/              # Static assets
+└── dist/                # Production build
+```
+
+## License
+
+MIT
+
+## Contributing
+
+Feel free to open issues or submit PRs!
